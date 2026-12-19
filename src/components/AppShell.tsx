@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { useWedding } from '@/context/WeddingContext';
 import { formatTanggal } from '@/lib/format';
+import { isSupabaseConfigured } from '@/lib/supabase';
 import { SettingsModal } from './SettingsModal';
 
 const NAV_ITEMS = [
@@ -37,6 +38,7 @@ const STANDALONE_PATHS = ['/login', '/register', '/onboarding'];
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const {
+    isHydrated,
     settings,
     activeCollaborator,
     setActiveCollaborator,
@@ -50,6 +52,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (STANDALONE_PATHS.some((p) => pathname.startsWith(p))) {
     return <>{children}</>;
+  }
+
+  if (isSupabaseConfigured && !isHydrated) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF8F5] px-4 text-center">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9EFEA]">
+          <Heart className="h-6 w-6 animate-pulse fill-[#C28B8C] text-[#C28B8C]" />
+        </div>
+        <p className="text-sm font-medium text-[#2C2E2C]">
+          Memuat data persiapan pernikahan...
+        </p>
+      </div>
+    );
   }
 
   const groomFirst = settings.groom_name.split(' ')[0] || 'Pria';

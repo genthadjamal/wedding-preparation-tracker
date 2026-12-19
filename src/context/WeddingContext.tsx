@@ -85,6 +85,26 @@ const DEFAULT_STATE: PersistedState = {
   activeCollaborator: 'wanita',
 };
 
+const EMPTY_STATE: PersistedState = {
+  settings: {
+    id: '',
+    groom_name: '',
+    bride_name: '',
+    wedding_date: '',
+    akad_time: '08:00 WIB',
+    reception_time: '11:00 - 14:00 WIB',
+    location: '',
+    total_budget_target: 0,
+    updated_at: '',
+  },
+  tasks: [],
+  budgetItems: [],
+  vendors: [],
+  guests: [],
+  extraChecklists: [],
+  activeCollaborator: 'wanita',
+};
+
 function makeRowId(prefix: string, useUuid: boolean): string {
   if (useUuid && typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
     return crypto.randomUUID();
@@ -95,7 +115,9 @@ function makeRowId(prefix: string, useUuid: boolean): string {
 export function WeddingProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
-  const [state, setState] = useState<PersistedState>(DEFAULT_STATE);
+  const [state, setState] = useState<PersistedState>(
+    isSupabaseConfigured ? EMPTY_STATE : DEFAULT_STATE
+  );
   const [isHydrated, setIsHydrated] = useState(false);
   const [user, setUser] = useState<UserProfile | null>(null);
   const [weddingId, setWeddingId] = useState<string | null>(null);
