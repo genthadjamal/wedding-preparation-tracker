@@ -44,11 +44,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-[#E7E1D8] bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg-ivory)] px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-[var(--border-warm)] bg-white p-8 shadow-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9EFEA]">
-            <Heart className="h-6 w-6 fill-[#C28B8C] text-[#C28B8C]" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-sage-light)]">
+            <Heart className="h-6 w-6 fill-[var(--accent-rose)] text-[var(--accent-rose)]" />
           </div>
           <h1 className="text-xl font-bold text-[#2C2E2C]">
             Masuk ke Wedding Tracker
@@ -67,7 +67,7 @@ export default function LoginPage() {
             </p>
             <Link
               href="/"
-              className="mt-2 inline-flex items-center gap-1 font-semibold text-[#5E7361] hover:underline"
+              className="mt-2 inline-flex items-center gap-1 font-semibold text-[var(--accent-sage)] hover:underline"
             >
               Lanjut ke Dashboard Demo <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -93,7 +93,7 @@ export default function LoginPage() {
                 placeholder="nama@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2.5 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           </div>
@@ -110,7 +110,7 @@ export default function LoginPage() {
                 placeholder="Minimal 6 karakter"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2.5 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#5E7361] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4E6151] disabled:opacity-60"
+            className="w-full rounded-xl bg-[var(--accent-sage)] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-sage-hover)] disabled:opacity-60"
           >
             {loading ? 'Memproses...' : 'Masuk'}
           </button>
@@ -128,7 +128,7 @@ export default function LoginPage() {
           Belum punya akun?{' '}
           <Link
             href="/register"
-            className="font-semibold text-[#5E7361] hover:underline"
+            className="font-semibold text-[var(--accent-sage)] hover:underline"
           >
             Daftar sekarang
           </Link>

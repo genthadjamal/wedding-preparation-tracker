@@ -28,8 +28,10 @@ import {
 } from '@/data/seed';
 import { generateId } from '@/lib/format';
 import { isSupabaseConfigured, supabase } from '@/lib/supabase';
+import { ThemeId } from '@/lib/themes';
 
 const STORAGE_KEY = 'wedding_tracker_state_v1';
+const THEME_STORAGE_KEY = 'wedding_tracker_theme_v1';
 const PUBLIC_PATHS = ['/login', '/register', '/onboarding'];
 
 export type SyncStatus = 'synced' | 'syncing' | 'local';
@@ -50,6 +52,8 @@ interface WeddingContextValue extends PersistedState {
   lastSyncedAt: string;
   user: UserProfile | null;
   weddingId: string | null;
+  themeId: ThemeId;
+  setThemeId: (theme: ThemeId) => void;
   setActiveCollaborator: (role: CollaboratorRole) => void;
   updateSettings: (updates: Partial<WeddingSettings>) => void;
   addTask: (task: Omit<WeddingTask, 'id'>) => void;
@@ -121,6 +125,35 @@ export function WeddingProvider({ children }: { children: React.ReactNode }) {
   const [isHydrated, setIsHydrated] = useState(false);
   const [user, setUser] = useState<UserProfile | null>(null);
   const [weddingId, setWeddingId] = useState<string | null>(null);
+  const [themeId, setThemeIdState] = useState<ThemeId>('sage');
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem(THEME_STORAGE_KEY) as ThemeId | null;
+    if (savedTheme) {
+      setThemeIdState(savedTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+  }, []);
+
+  const setThemeId = useCallback(
+    (nextTheme: ThemeId) => {
+      setThemeIdState(nextTheme);
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch {
+        // ignore storage errors
+      }
+      if (weddingId && supabase) {
+        supabase
+          .from('weddings')
+          .update({ theme_color: nextTheme })
+          .eq('id', weddingId)
+          .then(() => {});
+      }
+    },
+    [weddingId]
+  );
   const [syncStatus, setSyncStatus] = useState<SyncStatus>(
     isSupabaseConfigured ? 'synced' : 'local'
   );
@@ -217,9 +250,17 @@ export function WeddingProvider({ children }: { children: React.ReactNode }) {
               .order('created_at', { ascending: false }),
           ]);
 
+          const loadedSettings =
+            (weddingRes.data as WeddingSettings | null) || INITIAL_SETTINGS;
+          if (loadedSettings.theme_color) {
+            setThemeIdState(loadedSettings.theme_color);
+            document.documentElement.setAttribute(
+              'data-theme',
+              loadedSettings.theme_color
+            );
+          }
           setState({
-            settings:
-              (weddingRes.data as WeddingSettings | null) || INITIAL_SETTINGS,
+            settings: loadedSettings,
             tasks: (tasksRes.data as WeddingTask[]) || [],
             budgetItems: (budgetRes.data as BudgetItem[]) || [],
             vendors: (vendorsRes.data as Vendor[]) || [],
@@ -678,6 +719,8 @@ export function WeddingProvider({ children }: { children: React.ReactNode }) {
         lastSyncedAt,
         user,
         weddingId,
+        themeId,
+        setThemeId,
         setActiveCollaborator,
         updateSettings,
         addTask,

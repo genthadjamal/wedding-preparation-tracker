@@ -1,16 +1,88 @@
 @import "tailwindcss";
 
-:root {
+:root,
+[data-theme="sage"] {
   --bg-ivory: #FAF8F5;
   --bg-card: #FFFFFF;
   --bg-muted: #F3EFE9;
   --text-charcoal: #2C2E2C;
   --text-muted: #666B66;
   --accent-sage: #5E7361;
+  --accent-sage-hover: #4E6151;
   --accent-sage-light: #E9EFEA;
   --accent-rose: #C28B8C;
   --accent-rose-light: #F7ECEC;
   --border-warm: #E7E1D8;
+}
+
+[data-theme="rose"] {
+  --bg-ivory: #FCF8F8;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F5ECEC;
+  --text-charcoal: #2C2E2C;
+  --text-muted: #6B6264;
+  --accent-sage: #B56E73;
+  --accent-sage-hover: #9E5B60;
+  --accent-sage-light: #F7EAEA;
+  --accent-rose: #7A8F7D;
+  --accent-rose-light: #EDF2EE;
+  --border-warm: #EADCDC;
+}
+
+[data-theme="terracotta"] {
+  --bg-ivory: #FBF7F4;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F4ECE6;
+  --text-charcoal: #2E2A27;
+  --text-muted: #6E655F;
+  --accent-sage: #B86348;
+  --accent-sage-hover: #9E523A;
+  --accent-sage-light: #F7EAE5;
+  --accent-rose: #6E7F6B;
+  --accent-rose-light: #ECF0EB;
+  --border-warm: #E8DDD5;
+}
+
+[data-theme="navy"] {
+  --bg-ivory: #F7F9FC;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EDF1F7;
+  --text-charcoal: #232A36;
+  --text-muted: #5E6775;
+  --accent-sage: #2F486D;
+  --accent-sage-hover: #243856;
+  --accent-sage-light: #E8EEF6;
+  --accent-rose: #C59B5F;
+  --accent-rose-light: #F7F1E6;
+  --border-warm: #DCE2EC;
+}
+
+[data-theme="lavender"] {
+  --bg-ivory: #F9F8FC;
+  --bg-card: #FFFFFF;
+  --bg-muted: #F1EEF6;
+  --text-charcoal: #2B2833;
+  --text-muted: #676273;
+  --accent-sage: #74638A;
+  --accent-sage-hover: #605174;
+  --accent-sage-light: #EFEBF5;
+  --accent-rose: #B88B97;
+  --accent-rose-light: #F6ECEF;
+  --border-warm: #E3DDEC;
+}
+
+[data-theme="emerald"] {
+  --bg-ivory: #F6FAF8;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EBF3EF;
+  --text-charcoal: #232D29;
+  --text-muted: #5B6963;
+  --accent-sage: #2F6B55;
+  --accent-sage-hover: #245543;
+  --accent-sage-light: #E4F0EB;
+  --accent-rose: #C69C6D;
+  --accent-rose-light: #F7F0E7;
+  --border-warm: #D9E5DF;
 }
 
 body {

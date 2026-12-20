@@ -18,11 +18,13 @@ import {
   LogOut,
   Copy,
   Check,
+  Palette,
 } from 'lucide-react';
 import { useWedding } from '@/context/WeddingContext';
 import { formatTanggal } from '@/lib/format';
 import { isSupabaseConfigured } from '@/lib/supabase';
 import { SettingsModal } from './SettingsModal';
+import { ThemePickerModal } from './ThemePickerModal';
 
 const NAV_ITEMS = [
   { href: '/', label: 'Dashboard', shortLabel: 'Beranda', icon: LayoutDashboard },
@@ -48,6 +50,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     signOut,
   } = useWedding();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [themeOpen, setThemeOpen] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
   if (STANDALONE_PATHS.some((p) => pathname.startsWith(p))) {
@@ -56,9 +59,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   if (isSupabaseConfigured && !isHydrated) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF8F5] px-4 text-center">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9EFEA]">
-          <Heart className="h-6 w-6 animate-pulse fill-[#C28B8C] text-[#C28B8C]" />
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[var(--bg-ivory)] px-4 text-center">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-sage-light)]">
+          <Heart className="h-6 w-6 animate-pulse fill-[var(--accent-rose)] text-[var(--accent-rose)]" />
         </div>
         <p className="text-sm font-medium text-[#2C2E2C]">
           Memuat data persiapan pernikahan...
@@ -78,17 +81,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#2C2E2C]">
+    <div className="min-h-screen bg-[var(--bg-ivory)] text-[#2C2E2C]">
       {/* Desktop Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-68 flex-col border-r border-[#E7E1D8] bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-68 flex-col border-r border-[var(--border-warm)] bg-white lg:flex">
         {/* Brand & Couple Header */}
-        <div className="border-b border-[#E7E1D8] px-6 py-5">
+        <div className="border-b border-[var(--border-warm)] px-6 py-5">
           <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#E9EFEA] text-[#5E7361]">
-              <Heart className="h-5 w-5 fill-[#C28B8C] text-[#C28B8C]" />
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-sage-light)] text-[var(--accent-sage)]">
+              <Heart className="h-5 w-5 fill-[var(--accent-rose)] text-[var(--accent-rose)]" />
             </div>
             <div>
-              <p className="text-[11px] font-semibold tracking-wider text-[#5E7361] uppercase">
+              <p className="text-[11px] font-semibold tracking-wider text-[var(--accent-sage)] uppercase">
                 Wedding Tracker
               </p>
               <h1 className="text-base font-bold text-[#2C2E2C]">
@@ -96,7 +99,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </h1>
             </div>
           </div>
-          <div className="mt-3 rounded-xl bg-[#FAF8F5] px-3 py-2 text-xs text-[#666B66]">
+          <div className="mt-3 rounded-xl bg-[var(--bg-ivory)] px-3 py-2 text-xs text-[#666B66]">
             <p className="font-medium text-[#2C2E2C]">
               {formatTanggal(settings.wedding_date)}
             </p>
@@ -115,8 +118,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   active
-                    ? 'bg-[#5E7361] text-white shadow-xs'
-                    : 'text-[#666B66] hover:bg-[#F3EFE9] hover:text-[#2C2E2C]'
+                    ? 'bg-[var(--accent-sage)] text-white shadow-xs'
+                    : 'text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]'
                 }`}
               >
                 <Icon className="h-4.5 w-4.5 shrink-0" />
@@ -127,9 +130,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         {/* Collaboration Switcher / Account & Sync Status */}
-        <div className="space-y-3 border-t border-[#E7E1D8] p-4">
+        <div className="space-y-3 border-t border-[var(--border-warm)] p-4">
           {user ? (
-            <div className="space-y-2 rounded-xl bg-[#FAF8F5] p-3">
+            <div className="space-y-2 rounded-xl bg-[var(--bg-ivory)] p-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
                   <p className="truncate text-xs font-semibold text-[#2C2E2C]">
@@ -152,11 +155,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={handleCopyCode}
-                  className="flex w-full items-center justify-between rounded-lg border border-[#E7E1D8] bg-white px-2.5 py-1.5 text-[11px] text-[#666B66] hover:bg-[#F3EFE9]"
+                  className="flex w-full items-center justify-between rounded-lg border border-[var(--border-warm)] bg-white px-2.5 py-1.5 text-[11px] text-[#666B66] hover:bg-[var(--bg-muted)]"
                 >
                   <span>Kode Pasangan: {settings.invite_code}</span>
                   {copiedCode ? (
-                    <Check className="h-3.5 w-3.5 text-[#5E7361]" />
+                    <Check className="h-3.5 w-3.5 text-[var(--accent-sage)]" />
                   ) : (
                     <Copy className="h-3.5 w-3.5" />
                   )}
@@ -168,7 +171,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <p className="mb-1.5 text-[11px] font-semibold tracking-wider text-[#666B66] uppercase">
                 Mode Kolaborasi (2 Akun)
               </p>
-              <div className="grid grid-cols-2 gap-1 rounded-xl bg-[#F3EFE9] p-1">
+              <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--bg-muted)] p-1">
                 <button
                   type="button"
                   onClick={() => setActiveCollaborator('pria')}
@@ -199,38 +202,48 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-1.5">
               {syncStatus === 'syncing' ? (
                 <>
-                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-[#5E7361]" />
+                  <RefreshCw className="h-3.5 w-3.5 animate-spin text-[var(--accent-sage)]" />
                   <span>Menyinkronkan...</span>
                 </>
               ) : syncStatus === 'synced' ? (
                 <>
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#5E7361]" />
+                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--accent-sage)]" />
                   <span>Sinkron Cloud • {lastSyncedAt}</span>
                 </>
               ) : (
                 <>
-                  <HardDrive className="h-3.5 w-3.5 text-[#5E7361]" />
+                  <HardDrive className="h-3.5 w-3.5 text-[var(--accent-sage)]" />
                   <span>Tersimpan • {lastSyncedAt}</span>
                 </>
               )}
             </div>
-            <button
-              type="button"
-              onClick={() => setSettingsOpen(true)}
-              className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9] hover:text-[#2C2E2C]"
-              title="Pengaturan Pernikahan"
-            >
-              <Settings className="h-4 w-4" />
-            </button>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setThemeOpen(true)}
+                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]"
+                title="Pilih Warna Tema"
+              >
+                <Palette className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSettingsOpen(true)}
+                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]"
+                title="Pengaturan Pernikahan"
+              >
+                <Settings className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </div>
       </aside>
 
       {/* Mobile Top Header */}
-      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E7E1D8] bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden">
+      <header className="sticky top-0 z-30 flex items-center justify-between border-b border-[var(--border-warm)] bg-white/95 px-4 py-3 backdrop-blur-sm lg:hidden">
         <div className="flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#E9EFEA]">
-            <Heart className="h-4 w-4 fill-[#C28B8C] text-[#C28B8C]" />
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-sage-light)]">
+            <Heart className="h-4 w-4 fill-[var(--accent-rose)] text-[var(--accent-rose)]" />
           </div>
           <div>
             <h1 className="text-sm font-bold leading-tight text-[#2C2E2C]">
@@ -239,7 +252,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center gap-1 text-[11px] text-[#666B66]">
               <span
                 className={`inline-block h-1.5 w-1.5 rounded-full ${
-                  syncStatus === 'syncing' ? 'bg-amber-500' : 'bg-[#5E7361]'
+                  syncStatus === 'syncing' ? 'bg-amber-500' : 'bg-[var(--accent-sage)]'
                 }`}
               />
               <span>
@@ -253,7 +266,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <div className="flex items-center gap-2">
           {!user ? (
-            <div className="flex rounded-lg bg-[#F3EFE9] p-0.5 text-[11px] font-medium">
+            <div className="flex rounded-lg bg-[var(--bg-muted)] p-0.5 text-[11px] font-medium">
               <button
                 type="button"
                 onClick={() => setActiveCollaborator('pria')}
@@ -281,7 +294,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="button"
               onClick={signOut}
-              className="rounded-lg border border-[#E7E1D8] p-1.5 text-[#666B66]"
+              className="rounded-lg border border-[var(--border-warm)] p-1.5 text-[#666B66]"
               aria-label="Keluar"
               title="Keluar"
             >
@@ -290,8 +303,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           )}
           <button
             type="button"
+            onClick={() => setThemeOpen(true)}
+            className="rounded-lg border border-[var(--border-warm)] p-1.5 text-[#666B66]"
+            aria-label="Tema Warna"
+            title="Pilih Warna Tema"
+          >
+            <Palette className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
             onClick={() => setSettingsOpen(true)}
-            className="rounded-lg border border-[#E7E1D8] p-1.5 text-[#666B66]"
+            className="rounded-lg border border-[var(--border-warm)] p-1.5 text-[#666B66]"
             aria-label="Pengaturan"
           >
             <Settings className="h-4 w-4" />
@@ -307,7 +329,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-[#E7E1D8] bg-white/95 py-1.5 backdrop-blur-sm lg:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-[var(--border-warm)] bg-white/95 py-1.5 backdrop-blur-sm lg:hidden">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
@@ -316,7 +338,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-medium ${
-                active ? 'text-[#5E7361]' : 'text-[#666B66]'
+                active ? 'text-[var(--accent-sage)]' : 'text-[#666B66]'
               }`}
             >
               <Icon
@@ -331,6 +353,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <SettingsModal open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <ThemePickerModal open={themeOpen} onClose={() => setThemeOpen(false)} />
     </div>
   );
 }

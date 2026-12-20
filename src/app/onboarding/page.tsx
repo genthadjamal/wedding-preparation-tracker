@@ -106,11 +106,11 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 py-10">
-      <div className="w-full max-w-xl rounded-3xl border border-[#E7E1D8] bg-white p-6 shadow-sm sm:p-8">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg-ivory)] px-4 py-10">
+      <div className="w-full max-w-xl rounded-3xl border border-[var(--border-warm)] bg-white p-6 shadow-sm sm:p-8">
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9EFEA]">
-            <Heart className="h-6 w-6 fill-[#C28B8C] text-[#C28B8C]" />
+          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-sage-light)]">
+            <Heart className="h-6 w-6 fill-[var(--accent-rose)] text-[var(--accent-rose)]" />
           </div>
           <h1 className="text-xl font-bold text-[#2C2E2C]">
             Atur Persiapan Pernikahan Anda
@@ -121,7 +121,7 @@ export default function OnboardingPage() {
         </div>
 
         {/* Mode Switcher */}
-        <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl bg-[#F3EFE9] p-1.5">
+        <div className="mb-6 grid grid-cols-2 gap-2 rounded-2xl bg-[var(--bg-muted)] p-1.5">
           <button
             type="button"
             onClick={() => {
@@ -134,7 +134,7 @@ export default function OnboardingPage() {
                 : 'text-[#666B66]'
             }`}
           >
-            <Sparkles className="h-4 w-4 text-[#5E7361]" />
+            <Sparkles className="h-4 w-4 text-[var(--accent-sage)]" />
             Buat Baru
           </button>
           <button
@@ -149,7 +149,7 @@ export default function OnboardingPage() {
                 : 'text-[#666B66]'
             }`}
           >
-            <Users className="h-4 w-4 text-[#C28B8C]" />
+            <Users className="h-4 w-4 text-[var(--accent-rose)]" />
             Gabung Pasangan
           </button>
         </div>
@@ -172,7 +172,7 @@ export default function OnboardingPage() {
                   required
                   value={groomName}
                   onChange={(e) => setGroomName(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
               <div>
@@ -184,7 +184,7 @@ export default function OnboardingPage() {
                   required
                   value={brideName}
                   onChange={(e) => setBrideName(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
             </div>
@@ -199,7 +199,7 @@ export default function OnboardingPage() {
                   required
                   value={weddingDate}
                   onChange={(e) => setWeddingDate(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
               <div>
@@ -210,7 +210,7 @@ export default function OnboardingPage() {
                   type="text"
                   value={akadTime}
                   onChange={(e) => setAkadTime(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
               <div>
@@ -221,7 +221,7 @@ export default function OnboardingPage() {
                   type="text"
                   value={receptionTime}
                   onChange={(e) => setReceptionTime(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
             </div>
@@ -236,7 +236,7 @@ export default function OnboardingPage() {
                 placeholder="Contoh: Jakarta Selatan / Gedung Serbaguna"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
 
@@ -251,7 +251,7 @@ export default function OnboardingPage() {
                   step={500000}
                   value={budgetTarget}
                   onChange={(e) => setBudgetTarget(e.target.value)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
               <div>
@@ -261,7 +261,7 @@ export default function OnboardingPage() {
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value as CollaboratorRole)}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 >
                   <option value="pria">Calon Pengantin Pria</option>
                   <option value="wanita">Calon Pengantin Wanita</option>
@@ -269,12 +269,12 @@ export default function OnboardingPage() {
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-[#FAF8F5] p-3 text-xs text-[#2C2E2C]">
+            <label className="flex cursor-pointer items-center gap-2.5 rounded-xl bg-[var(--bg-ivory)] p-3 text-xs text-[#2C2E2C]">
               <input
                 type="checkbox"
                 checked={useTemplate}
                 onChange={(e) => setUseTemplate(e.target.checked)}
-                className="h-4 w-4 rounded accent-[#5E7361]"
+                className="h-4 w-4 rounded accent-[var(--accent-sage)]"
               />
               <span>
                 Isi otomatis template checklist persiapan pernikahan Indonesia &
@@ -285,7 +285,7 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#5E7361] py-2.5 text-sm font-semibold text-white hover:bg-[#4E6151] disabled:opacity-60"
+              className="w-full rounded-xl bg-[var(--accent-sage)] py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-sage-hover)] disabled:opacity-60"
             >
               {loading ? 'Menyiapkan Workspace...' : 'Mulai Persiapan Sekarang'}
             </button>
@@ -302,7 +302,7 @@ export default function OnboardingPage() {
                 placeholder="Contoh: A1B2C3D4"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2.5 text-center text-base font-bold tracking-widest uppercase focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2.5 text-center text-base font-bold tracking-widest uppercase focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
 
@@ -315,7 +315,7 @@ export default function OnboardingPage() {
                 onChange={(e) =>
                   setJoinRole(e.target.value as CollaboratorRole)
                 }
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               >
                 <option value="wanita">Calon Pengantin Wanita</option>
                 <option value="pria">Calon Pengantin Pria</option>
@@ -325,7 +325,7 @@ export default function OnboardingPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-[#5E7361] py-2.5 text-sm font-semibold text-white hover:bg-[#4E6151] disabled:opacity-60"
+              className="w-full rounded-xl bg-[var(--accent-sage)] py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-sage-hover)] disabled:opacity-60"
             >
               {loading ? 'Bergabung...' : 'Gabung ke Workspace Pasangan'}
             </button>

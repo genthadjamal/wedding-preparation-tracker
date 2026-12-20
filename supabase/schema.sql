@@ -43,6 +43,7 @@ CREATE TABLE IF NOT EXISTS weddings (
   location TEXT NOT NULL,
   total_budget_target BIGINT NOT NULL DEFAULT 0,
   plan_tier TEXT NOT NULL DEFAULT 'free' CHECK (plan_tier IN ('free', 'pro')),
+  theme_color TEXT NOT NULL DEFAULT 'sage',
   invite_code TEXT UNIQUE NOT NULL DEFAULT upper(substr(md5(random()::text), 1, 8)),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()

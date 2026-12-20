@@ -12,7 +12,7 @@ import {
 
 const RSVP_BADGE: Record<RsvpStatus, string> = {
   Menunggu: 'bg-slate-100 text-slate-700',
-  Hadir: 'bg-[#E9EFEA] text-[#5E7361] border border-[#C8D6CA]',
+  Hadir: 'bg-[var(--accent-sage-light)] text-[var(--accent-sage)] border border-[#C8D6CA]',
   'Tidak Hadir': 'bg-rose-50 text-rose-700',
   Ragu: 'bg-amber-50 text-amber-700 border border-amber-200',
 };
@@ -121,7 +121,7 @@ export default function GuestsPage() {
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5E7361] px-4 py-2.5 text-sm font-medium text-white shadow-2xs hover:bg-[#4E6151]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-sage)] px-4 py-2.5 text-sm font-medium text-white shadow-2xs hover:bg-[var(--accent-sage-hover)]"
         >
           <Plus className="h-4 w-4" />
           Tambah Tamu
@@ -130,10 +130,10 @@ export default function GuestsPage() {
 
       {/* Summary Pax Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#666B66]">Total Diundang</span>
-            <Users className="h-4 w-4 text-[#5E7361]" />
+            <Users className="h-4 w-4 text-[var(--accent-sage)]" />
           </div>
           <p className="mt-1 text-xl font-bold text-[#2C2E2C]">
             {stats.totalPax} Pax{' '}
@@ -142,24 +142,24 @@ export default function GuestsPage() {
             </span>
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <span className="text-xs text-[#666B66]">Konfirmasi Hadir (RSVP)</span>
-          <p className="mt-1 text-xl font-bold text-[#5E7361]">
+          <p className="mt-1 text-xl font-bold text-[var(--accent-sage)]">
             {stats.hadirPax} Pax
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <span className="text-xs text-[#666B66]">
             Estimasi Catering (Hadir + Menunggu/Ragu)
           </span>
-          <p className="mt-1 text-xl font-bold text-[#C28B8C]">
+          <p className="mt-1 text-xl font-bold text-[var(--accent-rose)]">
             {stats.hadirPax + stats.menungguPax} Pax
           </p>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs sm:grid-cols-3">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#666B66]" />
           <input
@@ -167,13 +167,13 @@ export default function GuestsPage() {
             placeholder="Cari nama tamu atau catatan..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
           />
         </div>
         <select
           value={filterGroup}
           onChange={(e) => setFilterGroup(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Grup</option>
           {GUEST_GROUPS.map((grp) => (
@@ -185,7 +185,7 @@ export default function GuestsPage() {
         <select
           value={filterRsvp}
           onChange={(e) => setFilterRsvp(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Status RSVP</option>
           <option value="Menunggu">Menunggu</option>
@@ -196,10 +196,10 @@ export default function GuestsPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#E7E1D8] bg-white shadow-2xs">
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-warm)] bg-white shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px] text-left text-sm">
-            <thead className="border-b border-[#EFEAE2] bg-[#FAF8F5] text-xs font-semibold text-[#666B66]">
+            <thead className="border-b border-[#EFEAE2] bg-[var(--bg-ivory)] text-xs font-semibold text-[#666B66]">
               <tr>
                 <th className="px-4 py-3.5">Nama Lengkap</th>
                 <th className="px-4 py-3.5">Grup</th>
@@ -224,7 +224,7 @@ export default function GuestsPage() {
                 filtered.map((guest) => (
                   <tr
                     key={guest.id}
-                    className="transition-colors hover:bg-[#FAF8F5]/70"
+                    className="transition-colors hover:bg-[var(--bg-ivory)]/70"
                   >
                     <td className="px-4 py-3.5">
                       <p className="font-medium text-[#2C2E2C]">{guest.name}</p>
@@ -235,7 +235,7 @@ export default function GuestsPage() {
                       )}
                     </td>
                     <td className="px-4 py-3.5">
-                      <span className="rounded-md bg-[#F3EFE9] px-2 py-0.5 text-xs text-[#666B66]">
+                      <span className="rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-xs text-[#666B66]">
                         {guest.group}
                       </span>
                     </td>
@@ -273,7 +273,7 @@ export default function GuestsPage() {
                               souvenir_received: e.target.checked,
                             })
                           }
-                          className="h-4 w-4 rounded accent-[#5E7361]"
+                          className="h-4 w-4 rounded accent-[var(--accent-sage)]"
                         />
                         <span>
                           {guest.souvenir_received ? 'Sudah' : 'Belum'}
@@ -285,7 +285,7 @@ export default function GuestsPage() {
                         <button
                           type="button"
                           onClick={() => openEdit(guest)}
-                          className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9] hover:text-[#2C2E2C]"
+                          className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -309,7 +309,7 @@ export default function GuestsPage() {
       {/* Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-[#E7E1D8] bg-white p-6 shadow-xl">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border-warm)] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#2C2E2C]">
                 {editingId ? 'Edit Data Tamu' : 'Tambah Tamu Undangan'}
@@ -317,7 +317,7 @@ export default function GuestsPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9]"
+                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -333,7 +333,7 @@ export default function GuestsPage() {
                   required
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
@@ -347,7 +347,7 @@ export default function GuestsPage() {
                     onChange={(e) =>
                       setForm({ ...form, group: e.target.value as GuestGroup })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     {GUEST_GROUPS.map((grp) => (
                       <option key={grp} value={grp}>
@@ -368,7 +368,7 @@ export default function GuestsPage() {
                     onChange={(e) =>
                       setForm({ ...form, pax: Number(e.target.value) || 1 })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -386,7 +386,7 @@ export default function GuestsPage() {
                         invitation_type: e.target.value as InvitationType,
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Digital">Digital</option>
                     <option value="Cetak">Cetak</option>
@@ -404,7 +404,7 @@ export default function GuestsPage() {
                         rsvp_status: e.target.value as RsvpStatus,
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Menunggu">Menunggu</option>
                     <option value="Hadir">Hadir</option>
@@ -422,21 +422,21 @@ export default function GuestsPage() {
                   rows={2}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#E7E1D8] pt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[var(--border-warm)] pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[#F3EFE9]"
+                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[var(--bg-muted)]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#5E7361] px-4 py-2 text-sm font-medium text-white hover:bg-[#4E6151]"
+                  className="rounded-xl bg-[var(--accent-sage)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-sage-hover)]"
                 >
                   {editingId ? 'Simpan' : 'Tambah Tamu'}
                 </button>

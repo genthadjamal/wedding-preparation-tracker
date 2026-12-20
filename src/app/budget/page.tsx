@@ -22,7 +22,7 @@ const PAYMENT_BADGE: Record<PaymentStatus, string> = {
   'Belum Bayar': 'bg-slate-100 text-slate-700',
   DP: 'bg-amber-50 text-amber-700 border border-amber-200',
   Cicilan: 'bg-sky-50 text-sky-700 border border-sky-200',
-  Lunas: 'bg-[#E9EFEA] text-[#5E7361] border border-[#C8D6CA]',
+  Lunas: 'bg-[var(--accent-sage-light)] text-[var(--accent-sage)] border border-[#C8D6CA]',
 };
 
 const EMPTY_BUDGET: Omit<BudgetItem, 'id'> = {
@@ -177,15 +177,15 @@ export default function BudgetPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="inline-flex items-center gap-2 rounded-xl border border-[#E7E1D8] bg-white px-3.5 py-2.5 text-sm font-medium text-[#2C2E2C] shadow-2xs hover:bg-[#F3EFE9]"
+            className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-warm)] bg-white px-3.5 py-2.5 text-sm font-medium text-[#2C2E2C] shadow-2xs hover:bg-[var(--bg-muted)]"
           >
-            <Download className="h-4 w-4 text-[#5E7361]" />
+            <Download className="h-4 w-4 text-[var(--accent-sage)]" />
             Ekspor CSV
           </button>
           <button
             type="button"
             onClick={openAddModal}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#5E7361] px-4 py-2.5 text-sm font-medium text-white shadow-2xs hover:bg-[#4E6151]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent-sage)] px-4 py-2.5 text-sm font-medium text-white shadow-2xs hover:bg-[var(--accent-sage-hover)]"
           >
             <Plus className="h-4 w-4" />
             Tambah Item Biaya
@@ -195,13 +195,13 @@ export default function BudgetPage() {
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <p className="text-xs text-[#666B66]">Total Estimasi Awal</p>
           <p className="mt-1 text-xl font-bold text-[#2C2E2C]">
             {formatRupiah(summary.totalEstimated)}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <p className="text-xs text-[#666B66]">Total Harga Deal (Aktual)</p>
           <p className="mt-1 text-xl font-bold text-[#2C2E2C]">
             {formatRupiah(summary.totalActual)}
@@ -213,26 +213,26 @@ export default function BudgetPage() {
             </p>
           )}
         </div>
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <p className="text-xs text-[#666B66]">Sudah Dibayar (DP/Termin)</p>
-          <p className="mt-1 text-xl font-bold text-[#5E7361]">
+          <p className="mt-1 text-xl font-bold text-[var(--accent-sage)]">
             {formatRupiah(summary.totalPaid)}
           </p>
         </div>
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
           <p className="text-xs text-[#666B66]">Sisa Tagihan</p>
-          <p className="mt-1 text-xl font-bold text-[#C28B8C]">
+          <p className="mt-1 text-xl font-bold text-[var(--accent-rose)]">
             {formatRupiah(summary.totalRemaining)}
           </p>
         </div>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs">
         <select
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Kategori</option>
           {WEDDING_CATEGORIES.map((c) => (
@@ -245,7 +245,7 @@ export default function BudgetPage() {
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Status Pembayaran</option>
           <option value="Belum Bayar">Belum Bayar</option>
@@ -256,10 +256,10 @@ export default function BudgetPage() {
       </div>
 
       {/* Budget Table */}
-      <div className="overflow-hidden rounded-2xl border border-[#E7E1D8] bg-white shadow-2xs">
+      <div className="overflow-hidden rounded-2xl border border-[var(--border-warm)] bg-white shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] text-left text-sm">
-            <thead className="border-b border-[#EFEAE2] bg-[#FAF8F5] text-xs font-semibold text-[#666B66]">
+            <thead className="border-b border-[#EFEAE2] bg-[var(--bg-ivory)] text-xs font-semibold text-[#666B66]">
               <tr>
                 <th className="px-4 py-3.5">Kategori & Item</th>
                 <th className="px-4 py-3.5 text-right">Estimasi</th>
@@ -288,13 +288,13 @@ export default function BudgetPage() {
                   return (
                     <tr
                       key={item.id}
-                      className={`transition-colors hover:bg-[#FAF8F5]/70 ${
+                      className={`transition-colors hover:bg-[var(--bg-ivory)]/70 ${
                         isOverBudget ? 'bg-rose-50/30' : ''
                       }`}
                     >
                       <td className="px-4 py-3.5">
                         <div className="flex items-center gap-2">
-                          <span className="rounded-md bg-[#F3EFE9] px-2 py-0.5 text-[11px] font-medium text-[#666B66]">
+                          <span className="rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-[11px] font-medium text-[#666B66]">
                             {item.category}
                           </span>
                           {isOverBudget && (
@@ -314,7 +314,7 @@ export default function BudgetPage() {
                               href={item.proof_url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-medium text-[#5E7361] hover:underline"
+                              className="inline-flex items-center gap-1 font-medium text-[var(--accent-sage)] hover:underline"
                             >
                               Bukti Transfer
                               <ExternalLink className="h-3 w-3" />
@@ -332,7 +332,7 @@ export default function BudgetPage() {
                       >
                         {formatRupiah(item.actual_cost)}
                       </td>
-                      <td className="px-4 py-3.5 text-right font-medium text-[#5E7361]">
+                      <td className="px-4 py-3.5 text-right font-medium text-[var(--accent-sage)]">
                         {formatRupiah(item.paid_amount)}
                       </td>
                       <td className="px-4 py-3.5 text-right font-medium text-[#2C2E2C]">
@@ -355,7 +355,7 @@ export default function BudgetPage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(item)}
-                            className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9] hover:text-[#2C2E2C]"
+                            className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]"
                             title="Edit item"
                           >
                             <Pencil className="h-4 w-4" />
@@ -382,7 +382,7 @@ export default function BudgetPage() {
       {/* Add/Edit Budget Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E1D8] bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--border-warm)] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#2C2E2C]">
                 {editingId ? 'Edit Item Anggaran' : 'Tambah Item Anggaran'}
@@ -390,7 +390,7 @@ export default function BudgetPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9]"
+                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -407,7 +407,7 @@ export default function BudgetPage() {
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     {WEDDING_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -425,7 +425,7 @@ export default function BudgetPage() {
                     onChange={(e) =>
                       setForm({ ...form, vendor_id: e.target.value || null })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="">-- Tidak ada --</option>
                     {vendors.map((v) => (
@@ -449,7 +449,7 @@ export default function BudgetPage() {
                   onChange={(e) =>
                     setForm({ ...form, item_name: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
@@ -472,7 +472,7 @@ export default function BudgetPage() {
                             : Math.max(0, Number(e.target.value) || 0),
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -493,7 +493,7 @@ export default function BudgetPage() {
                             : Math.max(0, Number(e.target.value) || 0),
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -514,7 +514,7 @@ export default function BudgetPage() {
                             : Math.max(0, Number(e.target.value) || 0),
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -532,7 +532,7 @@ export default function BudgetPage() {
                         payment_status: e.target.value as PaymentStatus,
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Belum Bayar">Belum Bayar</option>
                     <option value="DP">DP</option>
@@ -550,7 +550,7 @@ export default function BudgetPage() {
                     onChange={(e) =>
                       setForm({ ...form, due_date: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -566,7 +566,7 @@ export default function BudgetPage() {
                   onChange={(e) =>
                     setForm({ ...form, proof_url: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
@@ -578,21 +578,21 @@ export default function BudgetPage() {
                   rows={2}
                   value={form.notes || ''}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#E7E1D8] pt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[var(--border-warm)] pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[#F3EFE9]"
+                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[var(--bg-muted)]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#5E7361] px-4 py-2 text-sm font-medium text-white hover:bg-[#4E6151]"
+                  className="rounded-xl bg-[var(--accent-sage)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-sage-hover)]"
                 >
                   {editingId ? 'Simpan Perubahan' : 'Tambah Item'}
                 </button>

@@ -39,7 +39,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg rounded-2xl border border-[#E7E1D8] bg-white p-6 shadow-xl">
+      <div className="w-full max-w-lg rounded-2xl border border-[var(--border-warm)] bg-white p-6 shadow-xl">
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold text-[#2C2E2C]">
@@ -52,7 +52,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9]"
+            className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)]"
             aria-label="Tutup modal"
           >
             <X className="h-5 w-5" />
@@ -69,7 +69,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 type="text"
                 value={groomName}
                 onChange={(e) => setGroomName(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 required
               />
             </div>
@@ -81,7 +81,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 type="text"
                 value={brideName}
                 onChange={(e) => setBrideName(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 required
               />
             </div>
@@ -96,7 +96,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 type="date"
                 value={weddingDate}
                 onChange={(e) => setWeddingDate(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 required
               />
             </div>
@@ -108,7 +108,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 type="text"
                 value={akadTime}
                 onChange={(e) => setAkadTime(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
             <div>
@@ -119,7 +119,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
                 type="text"
                 value={receptionTime}
                 onChange={(e) => setReceptionTime(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           </div>
@@ -132,7 +132,7 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               type="text"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               required
             />
           </div>
@@ -147,19 +147,19 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               step={500000}
               value={totalBudget}
               onChange={(e) => setTotalBudget(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               required
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E7E1D8] pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-warm)] pt-4">
             <button
               type="button"
               onClick={() => {
                 resetDemoData();
                 onClose();
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#E7E1D8] px-3 py-2 text-xs font-medium text-[#666B66] hover:bg-[#F3EFE9]"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-warm)] px-3 py-2 text-xs font-medium text-[#666B66] hover:bg-[var(--bg-muted)]"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               Reset Data Contoh
@@ -168,13 +168,13 @@ export function SettingsModal({ open, onClose }: SettingsModalProps) {
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[#F3EFE9]"
+                className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[var(--bg-muted)]"
               >
                 Batal
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-[#5E7361] px-4 py-2 text-sm font-medium text-white hover:bg-[#4E6151]"
+                className="rounded-xl bg-[var(--accent-sage)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-sage-hover)]"
               >
                 Simpan Pengaturan
               </button>

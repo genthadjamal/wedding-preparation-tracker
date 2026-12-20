@@ -53,11 +53,11 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#FAF8F5] px-4 py-12">
-      <div className="w-full max-w-md rounded-3xl border border-[#E7E1D8] bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--bg-ivory)] px-4 py-12">
+      <div className="w-full max-w-md rounded-3xl border border-[var(--border-warm)] bg-white p-8 shadow-sm">
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E9EFEA]">
-            <Heart className="h-6 w-6 fill-[#C28B8C] text-[#C28B8C]" />
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--accent-sage-light)]">
+            <Heart className="h-6 w-6 fill-[var(--accent-rose)] text-[var(--accent-rose)]" />
           </div>
           <h1 className="text-xl font-bold text-[#2C2E2C]">
             Buat Akun Baru
@@ -74,7 +74,7 @@ export default function RegisterPage() {
         )}
 
         {successMsg && (
-          <div className="mb-4 rounded-xl border border-[#C8D6CA] bg-[#E9EFEA] px-3.5 py-2.5 text-xs font-medium text-[#5E7361]">
+          <div className="mb-4 rounded-xl border border-[#C8D6CA] bg-[var(--accent-sage-light)] px-3.5 py-2.5 text-xs font-medium text-[var(--accent-sage)]">
             {successMsg}
           </div>
         )}
@@ -92,7 +92,7 @@ export default function RegisterPage() {
                 placeholder="Nama panggilan atau lengkap"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2.5 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           </div>
@@ -109,7 +109,7 @@ export default function RegisterPage() {
                 placeholder="nama@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2.5 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           </div>
@@ -127,7 +127,7 @@ export default function RegisterPage() {
                 placeholder="Minimal 6 karakter"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2.5 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2.5 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#5E7361] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#4E6151] disabled:opacity-60"
+            className="w-full rounded-xl bg-[var(--accent-sage)] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--accent-sage-hover)] disabled:opacity-60"
           >
             {loading ? 'Mendaftarkan...' : 'Daftar Akun'}
           </button>
@@ -145,7 +145,7 @@ export default function RegisterPage() {
           Sudah punya akun?{' '}
           <Link
             href="/login"
-            className="font-semibold text-[#5E7361] hover:underline"
+            className="font-semibold text-[var(--accent-sage)] hover:underline"
           >
             Masuk di sini
           </Link>

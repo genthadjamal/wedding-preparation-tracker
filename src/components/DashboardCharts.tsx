@@ -14,6 +14,8 @@ import {
   CartesianGrid,
 } from 'recharts';
 import { formatRupiah, formatShortRupiah } from '@/lib/format';
+import { useWedding } from '@/context/WeddingContext';
+import { getThemeById } from '@/lib/themes';
 
 export interface BudgetCategoryChartItem {
   name: string;
@@ -46,6 +48,10 @@ export function DashboardCharts({
   budgetData: BudgetCategoryChartItem[];
   phaseData: PhaseProgressChartItem[];
 }) {
+  const { themeId } = useWedding();
+  const activeTheme = getThemeById(themeId);
+  const palette = activeTheme.chartPalette;
+
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
       {/* Donut Chart: Alokasi Anggaran per Kategori */}
@@ -80,7 +86,7 @@ export function DashboardCharts({
                     {budgetData.map((entry, idx) => (
                       <Cell
                         key={entry.name}
-                        fill={PALETTE[idx % PALETTE.length]}
+                        fill={palette[idx % palette.length]}
                       />
                     ))}
                   </Pie>
@@ -104,7 +110,7 @@ export function DashboardCharts({
                   <div className="flex items-center gap-2 truncate pr-2">
                     <span
                       className="h-2.5 w-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
+                      style={{ backgroundColor: palette[idx % palette.length] }}
                     />
                     <span className="truncate text-[#2C2E2C]">{item.name}</span>
                   </div>
@@ -168,7 +174,7 @@ export function DashboardCharts({
               />
               <Bar
                 dataKey="persentase"
-                fill="#5E7361"
+                fill={activeTheme.primary}
                 radius={[8, 8, 0, 0]}
                 maxBarSize={44}
               />

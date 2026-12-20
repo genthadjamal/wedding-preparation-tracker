@@ -22,7 +22,7 @@ const VENDOR_BADGE: Record<VendorStatus, string> = {
   Riset: 'bg-slate-100 text-slate-700',
   'Survei/Tanya': 'bg-sky-50 text-sky-700 border border-sky-200',
   Shortlist: 'bg-amber-50 text-amber-700 border border-amber-200',
-  'Terpilih/Deal': 'bg-[#E9EFEA] text-[#5E7361] border border-[#C8D6CA]',
+  'Terpilih/Deal': 'bg-[var(--accent-sage-light)] text-[var(--accent-sage)] border border-[#C8D6CA]',
   Ditolak: 'bg-rose-50 text-rose-700',
 };
 
@@ -113,7 +113,7 @@ export default function VendorsPage() {
         <button
           type="button"
           onClick={openAdd}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5E7361] px-4 py-2.5 text-sm font-medium text-white shadow-2xs hover:bg-[#4E6151]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-sage)] px-4 py-2.5 text-sm font-medium text-white shadow-2xs hover:bg-[var(--accent-sage-hover)]"
         >
           <Plus className="h-4 w-4" />
           Tambah Vendor
@@ -121,7 +121,7 @@ export default function VendorsPage() {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs sm:grid-cols-3">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#666B66]" />
           <input
@@ -129,13 +129,13 @@ export default function VendorsPage() {
             placeholder="Cari nama vendor atau paket..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
           />
         </div>
         <select
           value={filterCategory}
           onChange={(e) => setFilterCategory(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Kategori</option>
           {WEDDING_CATEGORIES.map((c) => (
@@ -147,7 +147,7 @@ export default function VendorsPage() {
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Status</option>
           <option value="Riset">Riset</option>
@@ -160,7 +160,7 @@ export default function VendorsPage() {
 
       {/* Vendor Card Grid */}
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-10 text-center text-sm text-[#666B66]">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-10 text-center text-sm text-[#666B66]">
           Tidak ada vendor yang sesuai filter.
         </div>
       ) : (
@@ -170,13 +170,13 @@ export default function VendorsPage() {
               key={vendor.id}
               className={`flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-2xs transition-shadow hover:shadow-sm ${
                 vendor.status === 'Terpilih/Deal'
-                  ? 'border-[#5E7361]/50 ring-1 ring-[#5E7361]/15'
-                  : 'border-[#E7E1D8]'
+                  ? 'border-[var(--accent-sage)]/50 ring-1 ring-[var(--accent-sage)]/15'
+                  : 'border-[var(--border-warm)]'
               }`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span className="rounded-md bg-[#F3EFE9] px-2.5 py-0.5 text-[11px] font-medium text-[#666B66]">
+                  <span className="rounded-md bg-[var(--bg-muted)] px-2.5 py-0.5 text-[11px] font-medium text-[#666B66]">
                     {vendor.category}
                   </span>
                   <span
@@ -193,7 +193,7 @@ export default function VendorsPage() {
                 </h3>
 
                 {vendor.selected_package && (
-                  <p className="mt-1 text-xs font-medium text-[#5E7361]">
+                  <p className="mt-1 text-xs font-medium text-[var(--accent-sage)]">
                     Paket: {vendor.selected_package}
                   </p>
                 )}
@@ -203,7 +203,7 @@ export default function VendorsPage() {
                 </p>
 
                 {vendor.notes && (
-                  <p className="mt-2.5 rounded-xl bg-[#FAF8F5] p-3 text-xs leading-relaxed text-[#666B66]">
+                  <p className="mt-2.5 rounded-xl bg-[var(--bg-ivory)] p-3 text-xs leading-relaxed text-[#666B66]">
                     {vendor.notes}
                   </p>
                 )}
@@ -219,7 +219,7 @@ export default function VendorsPage() {
                       )}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-[#E9EFEA] px-2.5 py-1.5 text-xs font-medium text-[#5E7361] hover:bg-[#dce6de]"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-sage-light)] px-2.5 py-1.5 text-xs font-medium text-[var(--accent-sage)] hover:bg-[#dce6de]"
                     >
                       <MessageCircle className="h-3.5 w-3.5" />
                       WhatsApp
@@ -230,7 +230,7 @@ export default function VendorsPage() {
                       href={vendor.social_link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#E7E1D8] px-2.5 py-1.5 text-xs font-medium text-[#666B66] hover:bg-[#FAF8F5]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-warm)] px-2.5 py-1.5 text-xs font-medium text-[#666B66] hover:bg-[var(--bg-ivory)]"
                     >
                       Portofolio
                       <ExternalLink className="h-3 w-3" />
@@ -242,7 +242,7 @@ export default function VendorsPage() {
                   <button
                     type="button"
                     onClick={() => openEdit(vendor)}
-                    className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9] hover:text-[#2C2E2C]"
+                    className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]"
                     title="Edit vendor"
                   >
                     <Pencil className="h-4 w-4" />
@@ -265,7 +265,7 @@ export default function VendorsPage() {
       {/* Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E1D8] bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--border-warm)] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#2C2E2C]">
                 {editingId ? 'Edit Vendor' : 'Tambah Kandidat Vendor'}
@@ -273,7 +273,7 @@ export default function VendorsPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9]"
+                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -290,7 +290,7 @@ export default function VendorsPage() {
                     required
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -302,7 +302,7 @@ export default function VendorsPage() {
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     {WEDDING_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -325,7 +325,7 @@ export default function VendorsPage() {
                     onChange={(e) =>
                       setForm({ ...form, contact_number: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -339,7 +339,7 @@ export default function VendorsPage() {
                     onChange={(e) =>
                       setForm({ ...form, social_link: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
               </div>
@@ -355,7 +355,7 @@ export default function VendorsPage() {
                   onChange={(e) =>
                     setForm({ ...form, selected_package: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
@@ -378,7 +378,7 @@ export default function VendorsPage() {
                             : Math.max(0, Number(e.target.value) || 0),
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -393,7 +393,7 @@ export default function VendorsPage() {
                         status: e.target.value as VendorStatus,
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Riset">Riset</option>
                     <option value="Survei/Tanya">Survei/Tanya</option>
@@ -412,21 +412,21 @@ export default function VendorsPage() {
                   rows={3}
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#E7E1D8] pt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[var(--border-warm)] pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[#F3EFE9]"
+                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[var(--bg-muted)]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#5E7361] px-4 py-2 text-sm font-medium text-white hover:bg-[#4E6151]"
+                  className="rounded-xl bg-[var(--accent-sage)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-sage-hover)]"
                 >
                   {editingId ? 'Simpan Perubahan' : 'Tambah Vendor'}
                 </button>

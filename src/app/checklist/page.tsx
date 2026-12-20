@@ -24,9 +24,9 @@ import {
 import { formatTanggal } from '@/lib/format';
 
 const STATUS_BADGE: Record<TaskStatus, string> = {
-  'Belum Mulai': 'bg-[#F3EFE9] text-[#666B66]',
+  'Belum Mulai': 'bg-[var(--bg-muted)] text-[#666B66]',
   Proses: 'bg-amber-50 text-amber-700 border border-amber-200',
-  Selesai: 'bg-[#E9EFEA] text-[#5E7361] border border-[#C8D6CA]',
+  Selesai: 'bg-[var(--accent-sage-light)] text-[var(--accent-sage)] border border-[#C8D6CA]',
 };
 
 const PRIORITY_BADGE: Record<TaskPriority, string> = {
@@ -131,7 +131,7 @@ export default function ChecklistPage() {
         <button
           type="button"
           onClick={() => openAddModal()}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#5E7361] px-4 py-2.5 text-sm font-medium text-white shadow-2xs transition-colors hover:bg-[#4E6151]"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--accent-sage)] px-4 py-2.5 text-sm font-medium text-white shadow-2xs transition-colors hover:bg-[var(--accent-sage-hover)]"
         >
           <Plus className="h-4 w-4" />
           Tambah Tugas
@@ -139,7 +139,7 @@ export default function ChecklistPage() {
       </div>
 
       {/* Filters */}
-      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[#E7E1D8] bg-white p-4 shadow-2xs sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-[var(--border-warm)] bg-white p-4 shadow-2xs sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#666B66]" />
           <input
@@ -147,14 +147,14 @@ export default function ChecklistPage() {
             placeholder="Cari tugas atau catatan..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] py-2 pr-3 pl-9 text-sm focus:border-[#5E7361] focus:outline-none"
+            className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] py-2 pr-3 pl-9 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
           />
         </div>
 
         <select
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Status</option>
           <option value="Belum Mulai">Belum Mulai</option>
@@ -165,7 +165,7 @@ export default function ChecklistPage() {
         <select
           value={filterPriority}
           onChange={(e) => setFilterPriority(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua Prioritas</option>
           <option value="Tinggi">Prioritas Tinggi</option>
@@ -176,7 +176,7 @@ export default function ChecklistPage() {
         <select
           value={filterPic}
           onChange={(e) => setFilterPic(e.target.value)}
-          className="rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+          className="rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
         >
           <option value="Semua">Semua PIC</option>
           <option value="Pria">PIC: Pria</option>
@@ -196,7 +196,7 @@ export default function ChecklistPage() {
           return (
             <section
               key={phase}
-              className="rounded-2xl border border-[#E7E1D8] bg-white shadow-2xs"
+              className="rounded-2xl border border-[var(--border-warm)] bg-white shadow-2xs"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE2] px-5 py-4">
                 <div>
@@ -204,7 +204,7 @@ export default function ChecklistPage() {
                     <h2 className="text-base font-semibold text-[#2C2E2C]">
                       {phase}
                     </h2>
-                    <span className="rounded-full bg-[#E9EFEA] px-2.5 py-0.5 text-xs font-medium text-[#5E7361]">
+                    <span className="rounded-full bg-[var(--accent-sage-light)] px-2.5 py-0.5 text-xs font-medium text-[var(--accent-sage)]">
                       {phaseDone}/{phaseAll.length} selesai
                     </span>
                   </div>
@@ -214,7 +214,7 @@ export default function ChecklistPage() {
                 <button
                   type="button"
                   onClick={() => openAddModal(phase)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#E7E1D8] px-2.5 py-1.5 text-xs font-medium text-[#5E7361] hover:bg-[#FAF8F5]"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[var(--border-warm)] px-2.5 py-1.5 text-xs font-medium text-[var(--accent-sage)] hover:bg-[var(--bg-ivory)]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Tambah di fase ini
@@ -232,7 +232,7 @@ export default function ChecklistPage() {
                     return (
                       <div
                         key={task.id}
-                        className="flex flex-col justify-between gap-3 px-5 py-4 transition-colors hover:bg-[#FAF8F5]/70 sm:flex-row sm:items-start"
+                        className="flex flex-col justify-between gap-3 px-5 py-4 transition-colors hover:bg-[var(--bg-ivory)]/70 sm:flex-row sm:items-start"
                       >
                         <div className="flex items-start gap-3.5">
                           <button
@@ -241,8 +241,8 @@ export default function ChecklistPage() {
                             aria-label={`Tandai ${task.title}`}
                             className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                               isDone
-                                ? 'border-[#5E7361] bg-[#5E7361] text-white'
-                                : 'border-[#C8C0B4] bg-white hover:border-[#5E7361]'
+                                ? 'border-[var(--accent-sage)] bg-[var(--accent-sage)] text-white'
+                                : 'border-[#C8C0B4] bg-white hover:border-[var(--accent-sage)]'
                             }`}
                           >
                             {isDone && <Check className="h-3.5 w-3.5 stroke-[2.5]" />}
@@ -278,11 +278,11 @@ export default function ChecklistPage() {
                               >
                                 {task.priority}
                               </span>
-                              <span className="inline-flex items-center gap-1 rounded-md bg-[#F3EFE9] px-2 py-0.5 text-[11px] text-[#666B66]">
+                              <span className="inline-flex items-center gap-1 rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-[11px] text-[#666B66]">
                                 <UserCheck className="h-3 w-3" />
                                 {task.pic}
                               </span>
-                              <span className="rounded-md bg-[#FAF8F5] px-2 py-0.5 text-[11px] text-[#666B66] border border-[#E7E1D8]">
+                              <span className="rounded-md bg-[var(--bg-ivory)] px-2 py-0.5 text-[11px] text-[#666B66] border border-[var(--border-warm)]">
                                 {task.category}
                               </span>
                               {task.due_date && (
@@ -299,7 +299,7 @@ export default function ChecklistPage() {
                           <button
                             type="button"
                             onClick={() => openEditModal(task)}
-                            className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9] hover:text-[#2C2E2C]"
+                            className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)] hover:text-[#2C2E2C]"
                             title="Edit tugas"
                           >
                             <Pencil className="h-4 w-4" />
@@ -326,7 +326,7 @@ export default function ChecklistPage() {
       {/* Add/Edit Task Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs">
-          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#E7E1D8] bg-white p-6 shadow-xl">
+          <div className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--border-warm)] bg-white p-6 shadow-xl">
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-lg font-semibold text-[#2C2E2C]">
                 {editingId ? 'Edit Tugas Persiapan' : 'Tambah Tugas Baru'}
@@ -334,7 +334,7 @@ export default function ChecklistPage() {
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[#F3EFE9]"
+                className="rounded-lg p-1.5 text-[#666B66] hover:bg-[var(--bg-muted)]"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -351,7 +351,7 @@ export default function ChecklistPage() {
                   placeholder="Contoh: Survei gedung akad & resepsi"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
@@ -365,7 +365,7 @@ export default function ChecklistPage() {
                     onChange={(e) =>
                       setForm({ ...form, phase: e.target.value as TaskPhase })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     {TASK_PHASES.map((p) => (
                       <option key={p.phase} value={p.phase}>
@@ -383,7 +383,7 @@ export default function ChecklistPage() {
                     onChange={(e) =>
                       setForm({ ...form, category: e.target.value })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     {WEDDING_CATEGORIES.map((c) => (
                       <option key={c} value={c}>
@@ -404,7 +404,7 @@ export default function ChecklistPage() {
                     onChange={(e) =>
                       setForm({ ...form, status: e.target.value as TaskStatus })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Belum Mulai">Belum Mulai</option>
                     <option value="Proses">Proses</option>
@@ -423,7 +423,7 @@ export default function ChecklistPage() {
                         priority: e.target.value as TaskPriority,
                       })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Tinggi">Tinggi</option>
                     <option value="Sedang">Sedang</option>
@@ -439,7 +439,7 @@ export default function ChecklistPage() {
                     onChange={(e) =>
                       setForm({ ...form, pic: e.target.value as TaskPic })
                     }
-                    className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                    className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                   >
                     <option value="Bersama">Bersama</option>
                     <option value="Pria">Pria</option>
@@ -459,7 +459,7 @@ export default function ChecklistPage() {
                   onChange={(e) =>
                     setForm({ ...form, due_date: e.target.value })
                   }
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
@@ -472,21 +472,21 @@ export default function ChecklistPage() {
                   placeholder="Tambahkan detail, nama kontak, atau link referensi..."
                   value={form.notes}
                   onChange={(e) => setForm({ ...form, notes: e.target.value })}
-                  className="w-full rounded-xl border border-[#E7E1D8] bg-[#FAF8F5] px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--border-warm)] bg-[var(--bg-ivory)] px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2 border-t border-[#E7E1D8] pt-4">
+              <div className="flex items-center justify-end gap-2 border-t border-[var(--border-warm)] pt-4">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[#F3EFE9]"
+                  className="rounded-xl px-4 py-2 text-sm font-medium text-[#666B66] hover:bg-[var(--bg-muted)]"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl bg-[#5E7361] px-4 py-2 text-sm font-medium text-white hover:bg-[#4E6151]"
+                  className="rounded-xl bg-[var(--accent-sage)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--accent-sage-hover)]"
                 >
                   {editingId ? 'Simpan Perubahan' : 'Tambah Tugas'}
                 </button>

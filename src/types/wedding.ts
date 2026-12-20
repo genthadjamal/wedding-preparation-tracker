@@ -1,5 +1,12 @@
 export type CollaboratorRole = 'pria' | 'wanita';
 export type PlanTier = 'free' | 'pro';
+export type ThemeColorId =
+  | 'sage'
+  | 'rose'
+  | 'terracotta'
+  | 'navy'
+  | 'lavender'
+  | 'emerald';
 
 export interface UserProfile {
   id: string;
@@ -49,6 +56,7 @@ export interface WeddingSettings {
   location: string;
   total_budget_target: number;
   plan_tier?: PlanTier;
+  theme_color?: ThemeColorId;
   invite_code?: string;
   updated_at: string;
 }

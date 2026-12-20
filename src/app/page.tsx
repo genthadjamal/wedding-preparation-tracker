@@ -167,10 +167,10 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       {/* Header & Countdown Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-[#E7E1D8] bg-gradient-to-br from-white via-[#FAF8F5] to-[#E9EFEA]/60 p-6 shadow-2xs sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl border border-[var(--border-warm)] bg-gradient-to-br from-white via-[var(--bg-ivory)] to-[var(--accent-sage-light)]/60 p-6 shadow-2xs sm:p-8">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#E9EFEA] px-3 py-1 text-xs font-medium text-[#5E7361]">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[var(--accent-sage-light)] px-3 py-1 text-xs font-medium text-[var(--accent-sage)]">
               <CalendarHeart className="h-3.5 w-3.5" />
               <span>Menuju Hari Bahagia</span>
             </div>
@@ -183,7 +183,7 @@ export default function DashboardPage() {
               <span>Akad {settings.akad_time}</span>
               <span>•</span>
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#C28B8C]" />
+                <MapPin className="h-3.5 w-3.5 text-[var(--accent-rose)]" />
                 {settings.location}
               </span>
             </div>
@@ -199,9 +199,9 @@ export default function DashboardPage() {
             ].map((item) => (
               <div
                 key={item.label}
-                className="flex min-w-[68px] flex-col items-center justify-center rounded-2xl border border-[#E7E1D8] bg-white/90 px-3 py-3 text-center shadow-2xs sm:min-w-[82px]"
+                className="flex min-w-[68px] flex-col items-center justify-center rounded-2xl border border-[var(--border-warm)] bg-white/90 px-3 py-3 text-center shadow-2xs sm:min-w-[82px]"
               >
-                <span className="text-xl font-bold text-[#5E7361] sm:text-2xl">
+                <span className="text-xl font-bold text-[var(--accent-sage)] sm:text-2xl">
                   {String(item.value).padStart(2, '0')}
                 </span>
                 <span className="mt-0.5 text-[11px] font-medium text-[#666B66]">
@@ -216,12 +216,12 @@ export default function DashboardPage() {
       {/* KPI Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {/* KPI 1: Progres Persiapan */}
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#666B66]">
               Progres Persiapan
             </span>
-            <div className="rounded-xl bg-[#E9EFEA] p-2 text-[#5E7361]">
+            <div className="rounded-xl bg-[var(--accent-sage-light)] p-2 text-[var(--accent-sage)]">
               <CheckCircle2 className="h-4 w-4" />
             </div>
           </div>
@@ -233,21 +233,21 @@ export default function DashboardPage() {
               ({kpis.completedTasks}/{kpis.totalTasks} tugas)
             </span>
           </div>
-          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#F3EFE9]">
+          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[var(--bg-muted)]">
             <div
-              className="h-full rounded-full bg-[#5E7361] transition-all duration-300"
+              className="h-full rounded-full bg-[var(--accent-sage)] transition-all duration-300"
               style={{ width: `${kpis.taskPercent}%` }}
             />
           </div>
         </div>
 
         {/* KPI 2: Anggaran vs Realisasi */}
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#666B66]">
               Anggaran & Realisasi
             </span>
-            <div className="rounded-xl bg-[#F7ECEC] p-2 text-[#C28B8C]">
+            <div className="rounded-xl bg-[var(--accent-rose-light)] p-2 text-[var(--accent-rose)]">
               <Wallet className="h-4 w-4" />
             </div>
           </div>
@@ -257,14 +257,14 @@ export default function DashboardPage() {
             </p>
             <p className="mt-1 text-xs text-[#666B66]">
               Target {formatShortRupiah(settings.total_budget_target)} • Sudah dibayar{' '}
-              <span className="font-medium text-[#5E7361]">
+              <span className="font-medium text-[var(--accent-sage)]">
                 {formatShortRupiah(kpis.totalPaid)}
               </span>
             </p>
           </div>
           <p
             className={`mt-2 text-xs font-medium ${
-              kpis.remainingBudget < 0 ? 'text-rose-600' : 'text-[#5E7361]'
+              kpis.remainingBudget < 0 ? 'text-rose-600' : 'text-[var(--accent-sage)]'
             }`}
           >
             {kpis.remainingBudget >= 0
@@ -274,12 +274,12 @@ export default function DashboardPage() {
         </div>
 
         {/* KPI 3: Tamu & RSVP */}
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#666B66]">
               Tamu Diundang vs RSVP
             </span>
-            <div className="rounded-xl bg-[#E9EFEA] p-2 text-[#5E7361]">
+            <div className="rounded-xl bg-[var(--accent-sage-light)] p-2 text-[var(--accent-sage)]">
               <Users className="h-4 w-4" />
             </div>
           </div>
@@ -298,12 +298,12 @@ export default function DashboardPage() {
         </div>
 
         {/* KPI 4: Vendor Terkunci */}
-        <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-2xs">
+        <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-2xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#666B66]">
               Vendor Terkunci (Deal)
             </span>
-            <div className="rounded-xl bg-[#F7ECEC] p-2 text-[#C28B8C]">
+            <div className="rounded-xl bg-[var(--accent-rose-light)] p-2 text-[var(--accent-rose)]">
               <Store className="h-4 w-4" />
             </div>
           </div>
@@ -325,7 +325,7 @@ export default function DashboardPage() {
       <DashboardCharts budgetData={budgetChartData} phaseData={phaseChartData} />
 
       {/* Upcoming Deadlines (14 Hari ke Depan) */}
-      <section className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-2xs">
+      <section className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-2xs">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-base font-semibold text-[#2C2E2C]">
@@ -338,14 +338,14 @@ export default function DashboardPage() {
           </div>
           <Link
             href="/checklist"
-            className="inline-flex items-center gap-1 text-xs font-medium text-[#5E7361] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-sage)] hover:underline"
           >
             Lihat semua jadwal <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
         {upcomingDeadlines.length === 0 ? (
-          <div className="rounded-xl bg-[#FAF8F5] p-6 text-center text-sm text-[#666B66]">
+          <div className="rounded-xl bg-[var(--bg-ivory)] p-6 text-center text-sm text-[#666B66]">
             Tidak ada tugas atau tagihan yang jatuh tempo dalam 14 hari ke depan.
           </div>
         ) : (
@@ -357,14 +357,14 @@ export default function DashboardPage() {
                 <Link
                   key={`${item.kind}-${item.id}`}
                   href={item.href}
-                  className="flex flex-col justify-between gap-3 py-3.5 transition-colors hover:bg-[#FAF8F5] sm:flex-row sm:items-center sm:px-2 sm:rounded-xl"
+                  className="flex flex-col justify-between gap-3 py-3.5 transition-colors hover:bg-[var(--bg-ivory)] sm:flex-row sm:items-center sm:px-2 sm:rounded-xl"
                 >
                   <div className="flex items-start gap-3">
                     <div
                       className={`mt-0.5 rounded-lg p-2 ${
                         item.kind === 'Pembayaran'
-                          ? 'bg-[#F7ECEC] text-[#C28B8C]'
-                          : 'bg-[#E9EFEA] text-[#5E7361]'
+                          ? 'bg-[var(--accent-rose-light)] text-[var(--accent-rose)]'
+                          : 'bg-[var(--accent-sage-light)] text-[var(--accent-sage)]'
                       }`}
                     >
                       {isOverdue ? (
@@ -375,7 +375,7 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="rounded-md bg-[#F3EFE9] px-2 py-0.5 text-[10px] font-semibold text-[#666B66]">
+                        <span className="rounded-md bg-[var(--bg-muted)] px-2 py-0.5 text-[10px] font-semibold text-[#666B66]">
                           {item.kind}
                         </span>
                         <p className="text-sm font-medium text-[#2C2E2C]">
@@ -397,7 +397,7 @@ export default function DashboardPage() {
                           ? 'bg-rose-100 text-rose-700'
                           : isUrgent
                           ? 'bg-amber-100 text-amber-800'
-                          : 'bg-[#E9EFEA] text-[#5E7361]'
+                          : 'bg-[var(--accent-sage-light)] text-[var(--accent-sage)]'
                       }`}
                     >
                       {isOverdue

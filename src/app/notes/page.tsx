@@ -93,15 +93,15 @@ export default function NotesPage() {
               onClick={() => setActiveTab(tab.type)}
               className={`flex items-start gap-3 rounded-2xl border p-4 text-left transition-all ${
                 active
-                  ? 'border-[#5E7361] bg-[#E9EFEA]/50 shadow-2xs'
-                  : 'border-[#E7E1D8] bg-white hover:bg-[#FAF8F5]'
+                  ? 'border-[var(--accent-sage)] bg-[var(--accent-sage-light)]/50 shadow-2xs'
+                  : 'border-[var(--border-warm)] bg-white hover:bg-[var(--bg-ivory)]'
               }`}
             >
               <div
                 className={`rounded-xl p-2 ${
                   active
-                    ? 'bg-[#5E7361] text-white'
-                    : 'bg-[#F3EFE9] text-[#666B66]'
+                    ? 'bg-[var(--accent-sage)] text-white'
+                    : 'bg-[var(--bg-muted)] text-[#666B66]'
                 }`}
               >
                 <Icon className="h-4.5 w-4.5" />
@@ -120,7 +120,7 @@ export default function NotesPage() {
       </div>
 
       {/* Main Card */}
-      <div className="rounded-2xl border border-[#E7E1D8] bg-white p-5 shadow-2xs">
+      <div className="rounded-2xl border border-[var(--border-warm)] bg-white p-5 shadow-2xs">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEAE2] pb-4">
           <div>
             <h2 className="text-base font-semibold text-[#2C2E2C]">
@@ -128,7 +128,7 @@ export default function NotesPage() {
             </h2>
             <p className="text-xs text-[#666B66]">{currentTabMeta.desc}</p>
           </div>
-          <span className="rounded-full bg-[#E9EFEA] px-3 py-1 text-xs font-medium text-[#5E7361]">
+          <span className="rounded-full bg-[var(--accent-sage-light)] px-3 py-1 text-xs font-medium text-[var(--accent-sage)]">
             {doneCount} dari {items.length} selesai
           </span>
         </div>
@@ -136,7 +136,7 @@ export default function NotesPage() {
         {/* Quick Add Form */}
         <form
           onSubmit={handleAdd}
-          className="mb-6 grid grid-cols-1 gap-3 rounded-xl bg-[#FAF8F5] p-4 sm:grid-cols-12"
+          className="mb-6 grid grid-cols-1 gap-3 rounded-xl bg-[var(--bg-ivory)] p-4 sm:grid-cols-12"
         >
           <div
             className={
@@ -155,7 +155,7 @@ export default function NotesPage() {
               }
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E1D8] bg-white px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-warm)] bg-white px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
             />
           </div>
 
@@ -166,7 +166,7 @@ export default function NotesPage() {
                 placeholder="No. HP / WhatsApp"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
-                className="w-full rounded-xl border border-[#E7E1D8] bg-white px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+                className="w-full rounded-xl border border-[var(--border-warm)] bg-white px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
               />
             </div>
           )}
@@ -181,14 +181,14 @@ export default function NotesPage() {
               placeholder="Catatan singkat (opsional)..."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl border border-[#E7E1D8] bg-white px-3 py-2 text-sm focus:border-[#5E7361] focus:outline-none"
+              className="w-full rounded-xl border border-[var(--border-warm)] bg-white px-3 py-2 text-sm focus:border-[var(--accent-sage)] focus:outline-none"
             />
           </div>
 
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#5E7361] px-3 py-2 text-sm font-medium text-white hover:bg-[#4E6151]"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--accent-sage)] px-3 py-2 text-sm font-medium text-white hover:bg-[var(--accent-sage-hover)]"
             >
               <Plus className="h-4 w-4" />
               Tambah
@@ -214,8 +214,8 @@ export default function NotesPage() {
                     onClick={() => toggleExtraItem(item.id)}
                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
                       item.is_checked
-                        ? 'border-[#5E7361] bg-[#5E7361] text-white'
-                        : 'border-[#C8C0B4] bg-white hover:border-[#5E7361]'
+                        ? 'border-[var(--accent-sage)] bg-[var(--accent-sage)] text-white'
+                        : 'border-[#C8C0B4] bg-white hover:border-[var(--accent-sage)]'
                     }`}
                   >
                     {item.is_checked && (
@@ -234,7 +234,7 @@ export default function NotesPage() {
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-[#666B66]">
                       {item.contact && (
-                        <span className="inline-flex items-center gap-1 font-medium text-[#5E7361]">
+                        <span className="inline-flex items-center gap-1 font-medium text-[var(--accent-sage)]">
                           <Phone className="h-3 w-3" />
                           {item.contact}
                         </span>
