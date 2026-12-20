@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
-import { Plus_Jakarta_Sans } from 'next/font/google';
+import { Playfair_Display, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { WeddingProvider } from '@/context/WeddingContext';
 import { AppShell } from '@/components/AppShell';
+
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  variable: '--font-playfair',
+});
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -21,7 +27,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" className={plusJakarta.variable}>
+    <html lang="id" className={`${playfair.variable} ${plusJakarta.variable}`}>
       <body className="antialiased">
         <WeddingProvider>
           <AppShell>{children}</AppShell>

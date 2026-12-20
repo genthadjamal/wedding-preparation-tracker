@@ -20,6 +20,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1, h2, h3, .font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
 /* Custom dropdown chevron spacing across all select inputs */
 select {
   appearance: none;
